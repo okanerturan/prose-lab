@@ -4,6 +4,24 @@ A small Python script that rewrites text that sounds like AI wrote it, using a m
 
 No Python packages to install. You need llama.cpp and one model file.
 
+## Quickest start
+
+Paste this into Claude Code, Codex, Cursor or whatever coding agent you use, with your own paragraph at the bottom:
+
+```
+Use the prose-lab CLI (https://github.com/okanerturan/prose-lab) to rewrite
+the paragraph below so it sounds like a person wrote it. If it isn't set up
+yet, clone it, install llama.cpp and hf with Homebrew, and download the
+Cadence model with the hf download command in its README. Check I have
+8 GB free on disk and 16 GB of RAM before downloading. Then run
+`python3 prose.py rewrite` on the paragraph and show me the result next to
+my original. Don't add claims I didn't make.
+
+<your paragraph>
+```
+
+The first run downloads 7.3 GB. After that, every rewrite runs on your machine.
+
 ## Setup
 
 **1. Get the code and the tools**
@@ -34,20 +52,9 @@ python3 prose.py rewrite "We're thrilled to announce a seamless, powerful new wa
 
 `python3 prose.py list` shows which models you have and prints the download command for the ones you don't.
 
-## Or let your coding agent do it
+## More prompts for your agent
 
-Paste one of these into Claude Code, Codex, Cursor or whatever agent you use.
-
-**Set it up**
-
-```
-Set up https://github.com/okanerturan/prose-lab on this machine. Clone it,
-install llama.cpp and hf with Homebrew, and download the Cadence model into
-the repo's models/ folder using the hf download command from the README.
-Before downloading, check I have at least 8 GB free on disk and 16 GB of RAM,
-and tell me if I don't. When it's done, run `python3 prose.py list` and one
-test rewrite, then show me the output.
-```
+Once it's set up:
 
 **Rewrite a draft**
 
