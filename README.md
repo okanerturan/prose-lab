@@ -34,6 +34,40 @@ python3 prose.py rewrite "We're thrilled to announce a seamless, powerful new wa
 
 `python3 prose.py list` shows which models you have and prints the download command for the ones you don't.
 
+## Or let your coding agent do it
+
+Paste one of these into Claude Code, Codex, Cursor or whatever agent you use.
+
+**Set it up**
+
+```
+Set up https://github.com/okanerturan/prose-lab on this machine. Clone it,
+install llama.cpp and hf with Homebrew, and download the Cadence model into
+the repo's models/ folder using the hf download command from the README.
+Before downloading, check I have at least 8 GB free on disk and 16 GB of RAM,
+and tell me if I don't. When it's done, run `python3 prose.py list` and one
+test rewrite, then show me the output.
+```
+
+**Rewrite a draft**
+
+```
+Rewrite the draft below with prose-lab (read its AGENTS.md first). Fix any
+factual mistakes in my draft before you run it, and don't let the rewrite
+add claims I didn't make. Show me the rewrite next to my original.
+
+<paste draft here>
+```
+
+**Make it a habit**
+
+```
+Add a note to my agent instructions (CLAUDE.md, AGENTS.md or equivalent):
+when I ask to humanize text or make it sound less like AI, run it through
+prose-lab at <path to prose-lab> with `python3 prose.py rewrite`, and
+show me the result before using it anywhere.
+```
+
 ## The models
 
 | Key | Size | Good for |
