@@ -11,16 +11,18 @@ Paste this into Claude Code, Codex, Cursor or whatever coding agent you use, wit
 ```
 Use the prose-lab CLI (https://github.com/okanerturan/prose-lab) to rewrite
 the paragraph below so it sounds like a person wrote it. If it isn't set up
-yet, clone it, install llama.cpp and hf with Homebrew, and download the
-Cadence model with the hf download command in its README. Check I have
-8 GB free on disk and 16 GB of RAM before downloading. Then run
-`python3 prose.py rewrite` on the paragraph and show me the result next to
-my original. Don't add claims I didn't make.
+yet, clone it, install llama.cpp and hf with Homebrew, and download a
+model with the hf download command that `python3 prose.py list` prints.
+Pick the model by my RAM: Cadence needs 16 GB, so use it if I have that.
+With only 8 GB, use prose4b instead and pass `-m prose4b`. Gemma and
+qwen27b need 24 GB. Check my free disk space covers the download first.
+Then run `python3 prose.py rewrite` on the paragraph and show me the
+result next to my original. Don't add claims I didn't make.
 
 <your paragraph>
 ```
 
-The first run downloads 7.3 GB. After that, every rewrite runs on your machine.
+The first run downloads 7.3 GB for Cadence or 3.4 GB for prose4b. After that, every rewrite runs on your machine.
 
 ## Setup
 
@@ -77,12 +79,14 @@ show me the result before using it anywhere.
 
 ## The models
 
-| Key | Size | Good for |
-|---|---|---|
-| `cadence` | 7.3 GB | Tweets, replies, personal writing. Sounds the most like a person. The default. |
-| `gemma` | 13 GB | Launch posts and technical tweets. Fastest, and best at sticking to "output only the rewrite". |
-| `qwen27b` | 14 GB | Blog and HN paragraphs. Never uses emoji or em dashes. Slow. |
-| `prose4b` | 3.4 GB | Small machines. Takes raw text only and ignores `--style`. |
+| Key | Size | RAM | Good for |
+|---|---|---|---|
+| `cadence` | 7.3 GB | 16 GB | Tweets, replies, personal writing. Sounds the most like a person. The default. |
+| `gemma` | 13 GB | 24 GB | Launch posts and technical tweets. Fastest, and best at sticking to "output only the rewrite". |
+| `qwen27b` | 14 GB | 24 GB | Blog and HN paragraphs. Never uses emoji or em dashes. Slow. |
+| `prose4b` | 3.4 GB | 8 GB | Small machines. Takes raw text only and ignores `--style`. |
+
+The RAM figures are estimates from file size. On a Mac the GPU can use about two thirds of total memory, so a 7.3 GB model needs a 16 GB machine. Only the 24 GB setup has been tested.
 
 To get another one, run `python3 prose.py list` and copy the `hf download` line it prints. Use it with `-m`:
 
