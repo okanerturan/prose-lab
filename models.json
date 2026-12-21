@@ -1,0 +1,73 @@
+{
+  "models_dir": "models",
+  "default_model": "cadence",
+  "shootout_models": [
+    "cadence",
+    "gemma",
+    "qwen27b"
+  ],
+  "models": {
+    "cadence": {
+      "name": "Cadence-9B (Q6_K)",
+      "file": "abhisheke203_cadence-9b-Q6_K.gguf",
+      "repo": "bartowski/abhisheke203_cadence-9b-GGUF",
+      "size_gb": 7.3,
+      "temp": 0.9,
+      "rewrite_temp": 1.0,
+      "top_p": 1.0,
+      "min_p": 0.05,
+      "repeat_penalty": 1.02,
+      "extra_args": [
+        "--chat-template-kwargs",
+        "{\"enable_thinking\": false}"
+      ],
+      "rewrite_mode": "cadence",
+      "notes": "Pre-2022 human writing voice (Qwen3.5-9B SFT+DPO). Best for casual tweets, personal essays, and unpolished human cadence."
+    },
+    "gemma": {
+      "name": "Gemma-4-26B-A4B-No-Slop (IQ4_XS)",
+      "file": "gemma-4-26b-a4b-no-slop.i1-IQ4_XS.gguf",
+      "repo": "mradermacher/gemma-4-26b-a4b-no-slop-i1-GGUF",
+      "size_gb": 13.0,
+      "temp": 0.9,
+      "rewrite_temp": 0.95,
+      "top_p": 1.0,
+      "min_p": 0.05,
+      "repeat_penalty": 1.02,
+      "extra_args": [],
+      "rewrite_mode": "instruct",
+      "notes": "26B MoE (4B active, ~28-41 tok/s on M5). Fastest & sharpest editor for structured launch posts and technical tweets."
+    },
+    "qwen27b": {
+      "name": "Qwen3.8-27B-antislop (IQ4_XS)",
+      "file": "Qwen3.8-27B-antislop.i1-IQ4_XS.gguf",
+      "repo": "mradermacher/Qwen3.8-27B-antislop-i1-GGUF",
+      "size_gb": 14.0,
+      "temp": 0.9,
+      "rewrite_temp": 0.95,
+      "top_p": 1.0,
+      "min_p": 0.05,
+      "repeat_penalty": 1.02,
+      "extra_args": [
+        "--chat-template-kwargs",
+        "{\"enable_thinking\": false}"
+      ],
+      "rewrite_mode": "instruct",
+      "notes": "27B dense anti-slop (~6-7 tok/s on M5). Zero emojis/em-dashes; clean HN/blog paragraphs and grounded technical takes."
+    },
+    "prose4b": {
+      "name": "Prose-Rewriter-4B-v2.6 (Q6_K)",
+      "file": "prose-rewriter-4b-v2.6.i1-Q6_K.gguf",
+      "repo": "mradermacher/prose-rewriter-4b-v2.6-i1-GGUF",
+      "size_gb": 3.4,
+      "temp": 0.9,
+      "rewrite_temp": 0.95,
+      "top_p": 1.0,
+      "min_p": 0.05,
+      "repeat_penalty": 1.02,
+      "extra_args": [],
+      "rewrite_mode": "raw",
+      "notes": "Lightweight 4B raw text-to-text rewriter (~26-33 tok/s). Pass raw text only (no instructions)."
+    }
+  }
+}
